@@ -7,6 +7,7 @@
             core audio hardware networking boot desktop
             flatpak media unfree communication office
             study utilities browsers dev creative
+            secrets
         ];
 
         home-manager.useGlobalPkgs = true;

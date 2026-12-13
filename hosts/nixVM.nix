@@ -8,7 +8,6 @@
             {
                 networking.hostName = "nixVM";
                 disko.devices.disk.main.device = "/dev/vda";
-                users.users.dmluk.initialPassword = "test";
 
                 # for full installs in virt-manager: clipboard + clean shutdown
                 services.qemuGuest.enable = true;

@@ -16,6 +16,11 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
+        sops-nix = {
+            url = "github:Mic92/sops-nix";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+
         noctalia = {
             url = "github:noctalia-dev/noctalia";
             inputs.nixpkgs.follows = "nixpkgs";
@@ -81,6 +86,7 @@
                 ./aspects/virt.nix
                 ./aspects/lux.nix
                 ./aspects/workstation.nix
+                ./aspects/secrets.nix
 
                 ./hosts/nixBook.nix
                 ./hosts/nixVM.nix
