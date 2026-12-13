@@ -1,5 +1,5 @@
-{ inputs, ... }: {
-  flake.modules.nixos.desktop = { pkgs, ... }: {
+{inputs, ...}: {
+  flake.modules.nixos.desktop = {pkgs, ...}: {
     imports = [
       inputs.luciole.nixosModules.default
       inputs.mango.nixosModules.mango
@@ -33,7 +33,7 @@
         package = null;
         settings.theme.templates = {
           enable_builtin_templates = true;
-          builtin_ids = [ "kitty" "helixx" "btop" "mango" "luciole" ];
+          builtin_ids = ["kitty" "helixx" "btop" "mango" "luciole"];
         };
       };
 
@@ -43,7 +43,7 @@
         settings = {
           # exec_once = "noctalia";
           layer_animations = 0; # noctalia animates its own panels
-          bottomPrefixes = [ "source" ];
+          bottomPrefixes = ["source"];
 
           # temporary until Noctalia theming
           border_px = 2;
@@ -66,54 +66,54 @@
           ];
 
           # semi default keybindings
-          bind = [
-            # session
-            "SUPER,r,reload_config"
-            "SUPER+SHIFT,q,quit"
+          bind =
+            [
+              # session
+              "SUPER,r,reload_config"
+              "SUPER+SHIFT,q,quit"
 
-            # apps
-            "SUPER,Return,spawn,kitty"
+              # apps
+              "SUPER,Return,spawn,kitty"
 
-            # noctalia
-            "SUPER,space,spawn,noctalia msg panel-toggle launcher"
-            "SUPER,s,spawn,noctalia msg panel-toggle control-center"
-            "SUPER,comma,spawn,noctalia msg settings-toggle"
+              # noctalia
+              "SUPER,space,spawn,noctalia msg panel-toggle launcher"
+              "SUPER,s,spawn,noctalia msg panel-toggle control-center"
+              "SUPER,comma,spawn,noctalia msg settings-toggle"
 
-            # windows
-            "SUPER,q,killclient,"
-            "SUPER,f,togglefullscreen,"
-            "SUPER,v,togglefloating,"
-            "SUPER,Tab,toggleworkspaceoverview,all"
+              # windows
+              "SUPER,q,killclient,"
+              "SUPER,f,togglefullscreen,"
+              "SUPER,v,togglefloating,"
+              "SUPER,Tab,toggleworkspaceoverview,all"
 
-            # focus
-            "SUPER,Left,focusdir,left"
-            "SUPER,Right,focusdir,right"
-            "SUPER,Up,focusdir,up"
-            "SUPER,Down,focusdir,down"
+              # focus
+              "SUPER,Left,focusdir,left"
+              "SUPER,Right,focusdir,right"
+              "SUPER,Up,focusdir,up"
+              "SUPER,Down,focusdir,down"
 
-            # Move windows
-            "SUPER+SHIFT,Left,move_client,left"
-            "SUPER+SHIFT,Right,move_client,right"
-            "SUPER+SHIFT,Up,move_client,up"
-            "SUPER+SHIFT,Down,move_client,down"
+              # Move windows
+              "SUPER+SHIFT,Left,move_client,left"
+              "SUPER+SHIFT,Right,move_client,right"
+              "SUPER+SHIFT,Up,move_client,up"
+              "SUPER+SHIFT,Down,move_client,down"
 
-            # media keys
-            "NONE,XF86AudioRaiseVolume,spawn,noctalia msg volume-up"
-            "NONE,XF86AudioLowerVolume,spawn,noctalia msg volume-down"
-            "NONE,XF86AudioMute,spawn,noctalia msg volume-mute"
-            "NONE,XF86MonBrightnessUp,spawn,noctalia msg brightness-up"
-            "NONE,XF86MonBrightnessDown,spawn,noctalia msg brightness-down"
-          ]
-
-          # mango tags... super+n switches tag, super+shift+n moves the window there. will i remember to use these? who knows!
-          ++ builtins.concatLists (builtins.genList (i:
-            let n = toString (i + 1); in [
+              # media keys
+              "NONE,XF86AudioRaiseVolume,spawn,noctalia msg volume-up"
+              "NONE,XF86AudioLowerVolume,spawn,noctalia msg volume-down"
+              "NONE,XF86AudioMute,spawn,noctalia msg volume-mute"
+              "NONE,XF86MonBrightnessUp,spawn,noctalia msg brightness-up"
+              "NONE,XF86MonBrightnessDown,spawn,noctalia msg brightness-down"
+            ]
+            # mango tags... super+n switches tag, super+shift+n moves the window there. will i remember to use these? who knows!
+            ++ builtins.concatLists (builtins.genList (i: let
+              n = toString (i + 1);
+            in [
               "SUPER,${n},view,${n},0"
               "SUPER+SHIFT,${n},tag,${n},0"
             ]) 9);
         };
       };
     };
-
   };
 }

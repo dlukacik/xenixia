@@ -1,15 +1,17 @@
 {
-    flake.modules.nixos.networking = { pkgs, ... }: {
-        networking.networkmanager.enable = true;
-        networking.firewall.enable = true;
+  flake.modules.nixos.networking = {pkgs, ...}: {
+    networking.networkmanager.enable = true;
+    networking.firewall.enable = true;
 
-        services.netbird.enable = true;
-        programs.kdeconnect.enable = true;
+    services.netbird.enable = true;
+    programs.kdeconnect.enable = true;
 
-        users.users.dmluk.extraGroups = [ "networkmanager" ];
+    users.users.dmluk.extraGroups = ["networkmanager"];
 
-        environment.systemPackages = with pkgs; [
-            dnsutils mtr iw
-        ];
-    };
+    environment.systemPackages = with pkgs; [
+      dnsutils
+      mtr
+      iw
+    ];
+  };
 }

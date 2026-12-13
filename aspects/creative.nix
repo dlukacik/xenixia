@@ -1,5 +1,9 @@
-{ ... }: {
-  flake.modules.nixos.creative = { pkgs, lib, ... }: {
+{...}: {
+  flake.modules.nixos.creative = {
+    pkgs,
+    lib,
+    ...
+  }: {
     services.flatpak = {
       remotes = lib.mkOptionDefault [
         {
@@ -8,7 +12,10 @@
         }
       ];
       packages = [
-        { appId = "ai.storyteller.artcraft-launcher"; origin = "artcraft"; }
+        {
+          appId = "ai.storyteller.artcraft-launcher";
+          origin = "artcraft";
+        }
         rec {
           appId = "io.github.noahhaasis.negs";
           sha256 = "fafef51575952ce9081457612b9a4baa46892919200c1a5074eb249ccd0e7af5";

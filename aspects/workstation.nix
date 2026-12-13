@@ -1,20 +1,37 @@
-{ inputs, self, ... }: {
-    flake.modules.nixos.workstation = {
-        imports = with self.modules.nixos; [
-            inputs.home-manager.nixosModules.home-manager
-            inputs.disko.nixosModules.disko
+{
+  inputs,
+  self,
+  ...
+}: {
+  flake.modules.nixos.workstation = {
+    imports = with self.modules.nixos; [
+      inputs.home-manager.nixosModules.home-manager
+      inputs.disko.nixosModules.disko
 
-            core audio hardware networking boot desktop
-            flatpak media unfree communication office
-            study utilities browsers dev creative
-            secrets
-        ];
+      core
+      audio
+      hardware
+      networking
+      boot
+      desktop
+      flatpak
+      media
+      unfree
+      communication
+      office
+      study
+      utilities
+      browsers
+      dev
+      creative
+      secrets
+    ];
 
-        home-manager.useGlobalPkgs = true;
-        home-manager.useUserPackages = true;
-        home-manager.users.dmluk = {
-            imports = [ self.modules.homeManager.terminal ];
-            home.stateVersion = "26.05";
-        };
+    home-manager.useGlobalPkgs = true;
+    home-manager.useUserPackages = true;
+    home-manager.users.dmluk = {
+      imports = [self.modules.homeManager.terminal];
+      home.stateVersion = "26.05";
     };
+  };
 }
