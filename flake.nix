@@ -79,8 +79,10 @@
                 ./aspects/dev.nix
                 ./aspects/creative.nix
                 ./aspects/virt.nix
+                ./aspects/workstation.nix
 
                 ./hosts/nixBook.nix
+                ./hosts/nixVM.nix
                 #./hosts/nixDesk.nix
                 #./hosts/incusSager.nix
             ];
