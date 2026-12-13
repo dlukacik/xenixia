@@ -3,6 +3,7 @@
         system = "x86_64-linux";
         modules = [
             self.modules.nixos.workstation
+            self.modules.nixos.lux
             ../modules/disk-simple.nix
             {
                 networking.hostName = "nixBook";

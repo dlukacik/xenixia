@@ -79,6 +79,7 @@
                 ./aspects/dev.nix
                 ./aspects/creative.nix
                 ./aspects/virt.nix
+                ./aspects/lux.nix
                 ./aspects/workstation.nix
 
                 ./hosts/nixBook.nix
