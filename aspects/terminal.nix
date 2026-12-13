@@ -25,6 +25,26 @@
             run install -Dm644 ${starshipLayout} ${starshipPath}
           '';
 
+        programs.fastfetch = {
+          enable = true;
+          settings = {
+            logo = {
+              source = "${../assets/fastfetch/xenixia.txt}";
+              type = "file";
+              color = { "1" = "yellow"; "2" = "magenta"; };
+              padding.right = 2;
+            };
+            display.separator = "  ";
+            modules = [
+              "title" "separator"
+              "os" "kernel" "uptime" "packages"
+              "shell" "wm" "terminal"
+              "cpu" "gpu" "memory" "disk" "battery"
+              "break" "colors"
+            ];
+          };
+        };
+
         programs.kitty = {
           enable = true;
           extraConfig = "include themes/noctalia.conf";

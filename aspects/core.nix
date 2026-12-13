@@ -4,6 +4,7 @@
         i18n.defaultLocale = "en_US.UTF-8";
 
         system.nixos.label = "xenixia";
+        system.nixos.distroName = "xēnixia";
 
         users.users.dmluk = {
             isNormalUser = true;
