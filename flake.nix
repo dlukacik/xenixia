@@ -16,6 +16,11 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
+        noctalia = {
+            url = "github:noctalia-dev/noctalia";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+
         luciole = {
             url = "github:noctalia-dev/luciole";
             inputs.nixpkgs.follows = "nixpkgs";
@@ -35,6 +40,12 @@
             url = "git+ssh://git@github.com/dlukacik/lux";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+
+        mango = {
+            url = "github:mangowm/mango";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+
 
         nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 

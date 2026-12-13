@@ -25,11 +25,15 @@
             run install -Dm644 ${starshipLayout} ${starshipPath}
           '';
 
-        programs.kitty.enable = true;
+        programs.kitty = {
+          enable = true;
+          extraConfig = "include themes/noctalia.conf";
+        };
 
         programs.helix = {
             enable = true;
             defaultEditor = true;
+            settings.theme = "noctalia";
         };
 
         programs.yazi.enable = true;
@@ -45,7 +49,10 @@
 
         programs.nh.enable = true;
 
-        programs.btop.enable = true;
+        programs.btop = {
+          enable = true;
+          settings.color_theme = "noctalia";
+        };
 
         programs.bat.enable = true;
 
