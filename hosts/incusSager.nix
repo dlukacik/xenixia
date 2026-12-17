@@ -15,6 +15,8 @@
       zfs
       incus
       jellyfin
+      backupSource
+      restic
       ({pkgs, ...}: {
         networking.hostName = "incusSager";
         networking.hostId = "8425e349";
@@ -23,6 +25,24 @@
         disko.devices.disk.hdd.device = "/dev/disk/by-id/ata-HGST_HTS721010A9E630_CHANGE-ME";
 
         boot.kernelParams = ["zfs.zfs_arc_max=4294967296"]; # ZFS RAM cache 4 GiB
+
+        services.sanoid.datasets = {
+          "rpool/state".useTemplate = ["frequent"];
+          "tank/photos".useTemplate = ["frequent"];
+          "tank/cloud".useTemplate = ["frequent"];
+          "tank/media" = {
+            useTemplate = ["media"];
+            recursive = true;
+          };
+        };
+
+        services.restic.backups.b2 = {
+          paths = ["/var/lib" "/srv/photos" "/srv/cloud" "/srv/media/music"];
+          exclude = [
+            "/var/lib/incus" # containers get their own backup later
+            "/var/lib/jellyfin/transcodes" # temporary files
+          ];
+        };
 
         # specific to sager laptop as a server
         services.logind.settings.Login = {

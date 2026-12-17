@@ -96,11 +96,14 @@
         ./aspects/server/base.nix
         ./aspects/server/incus.nix
         ./aspects/server/jellyfin.nix
+        ./aspects/server/backup-source.nix
+        ./aspects/server/restic.nix
 
         ./hosts/nixBook.nix
         ./hosts/nixVM.nix
         ./hosts/nixDesk.nix
         ./hosts/incusSager.nix
+        ./hosts/nixVault.nix
       ];
     };
 }

@@ -30,14 +30,12 @@
           autosnap = true;
           autoprune = true;
         };
-      };
-      datasets = {
-        "rpool/state".useTemplate = ["frequent"];
-        "tank/photos".useTemplate = ["frequent"];
-        "tank/cloud".useTemplate = ["frequent"];
-        "tank/media" = {
-          useTemplate = ["media"];
-          recursive = true; # music, video, books
+        backup = {
+          hourly = 0;
+          daily = 30;
+          monthly = 12;
+          autosnap = false;
+          autoprune = true;
         };
       };
     };
