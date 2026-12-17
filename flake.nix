@@ -92,10 +92,15 @@
         ./aspects/gaming.nix
         ./aspects/nvidia.nix
 
+        ./aspects/server/zfs.nix
+        ./aspects/server/base.nix
+        ./aspects/server/incus.nix
+        ./aspects/server/jellyfin.nix
+
         ./hosts/nixBook.nix
         ./hosts/nixVM.nix
         ./hosts/nixDesk.nix
-        #./hosts/incusSager.nix
+        ./hosts/incusSager.nix
       ];
     };
 }

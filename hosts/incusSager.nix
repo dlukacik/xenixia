@@ -1,0 +1,51 @@
+{
+  inputs,
+  self,
+  ...
+}: {
+  flake.nixosConfigurations.incusSager = inputs.nixpkgs.lib.nixosSystem {
+    system = "x86_64-linux";
+    modules = with self.modules.nixos; [
+      ./hardware/incusSager.nix
+      ../modules/disk-zfs.nix
+      core
+      boot
+      secrets
+      server
+      zfs
+      incus
+      jellyfin
+      ({pkgs, ...}: {
+        networking.hostName = "incusSager";
+        networking.hostId = "8425e349";
+
+        disko.devices.disk.ssd.device = "/dev/disk/by-id/CHANGE-ME"; # for future SSD
+        disko.devices.disk.hdd.device = "/dev/disk/by-id/ata-HGST_HTS721010A9E630_CHANGE-ME";
+
+        boot.kernelParams = ["zfs.zfs_arc_max=4294967296"]; # ZFS RAM cache 4 GiB
+
+        # specific to sager laptop as a server
+        services.logind.settings.Login = {
+          HandleLidSwitch = "ignore";
+          HandleLidSwitchExternalPower = "ignore";
+        };
+        services.thermald.enable = true;
+        powerManagement.cpuFreqGovernor = "schedutil";
+
+        # Haswell iGPU for Jellyfin, uses the older i965 VA-API driver
+        hardware.graphics = {
+          enable = true;
+          extraPackages = [pkgs.intel-vaapi-driver];
+        };
+        environment.sessionVariables.LIBVA_DRIVER_NAME = "i965";
+        systemd.services.jellyfin.environment.LIBVA_DRIVER_NAME = "i965";
+
+        # GTX 860M is unused for now this keeps it unloaded
+        boot.blacklistedKernelModules = ["nouveau" "nvidia"];
+        services.udev.extraRules = ''
+          ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{power/control}="auto"
+        '';
+      })
+    ];
+  };
+}
