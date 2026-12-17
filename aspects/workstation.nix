@@ -25,6 +25,7 @@
       dev
       creative
       secrets
+      performance
     ];
 
     home-manager.useGlobalPkgs = true;

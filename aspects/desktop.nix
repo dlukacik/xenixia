@@ -107,11 +107,12 @@
             ]
             # mango tags... super+n switches tag, super+shift+n moves the window there. will i remember to use these? who knows!
             ++ builtins.concatLists (builtins.genList (i: let
-              n = toString (i + 1);
-            in [
-              "SUPER,${n},view,${n},0"
-              "SUPER+SHIFT,${n},tag,${n},0"
-            ]) 9);
+                n = toString (i + 1);
+              in [
+                "SUPER,${n},view,${n},0"
+                "SUPER+SHIFT,${n},tag,${n},0"
+              ])
+              9);
         };
       };
     };

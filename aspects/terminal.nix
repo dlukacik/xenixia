@@ -20,7 +20,7 @@
   in {
     programs.starship.enable = true;
 
-    home.sessionVariables.STARSHIP_CONFIG = starshipPath;
+    home.sessionVariables.STARSHIP_CONFIG = lib.mkForce starshipPath;
     systemd.user.sessionVariables.STARSHIP_CONFIG = starshipPath;
 
     home.activation.starshipConfig = lib.hm.dag.entryAfter ["writeBoundary"] ''

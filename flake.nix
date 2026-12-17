@@ -6,6 +6,8 @@
 
     flake-parts.url = "github:hercules-ci/flake-parts";
 
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -85,10 +87,14 @@
         ./aspects/lux.nix
         ./aspects/workstation.nix
         ./aspects/secrets.nix
+        ./aspects/performance.nix
+        ./aspects/laptop.nix
+        ./aspects/gaming.nix
+        ./aspects/nvidia.nix
 
         ./hosts/nixBook.nix
         ./hosts/nixVM.nix
-        #./hosts/nixDesk.nix
+        ./hosts/nixDesk.nix
         #./hosts/incusSager.nix
       ];
     };
