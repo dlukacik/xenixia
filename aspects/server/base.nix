@@ -14,7 +14,6 @@
     home-manager.users.dmluk.home.stateVersion = "26.05";
 
     boot.plymouth.enable = lib.mkForce false;
-    boot.kernelParams = lib.mkForce [];
 
     networking.useNetworkd = true; # simple wired networking, no NetworkManager
     networking.useDHCP = true;

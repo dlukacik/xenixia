@@ -92,8 +92,9 @@ in {
             options.mountpoint = "none";
           };
           "media/music" = mounted "/srv/media/music" {}; # Navidrome
-          "media/video" = mounted "/srv/media/video" {}; # Jellyfin, *arr
+          "media/video" = mounted "/srv/media/video" {}; # Jellyfin, *arr (downloads/ lives inside for hardlinks)
           "media/books" = mounted "/srv/media/books" {}; # Stump
+          "media/audiobooks" = mounted "/srv/media/audiobooks" {}; # Audiobookshelf
           photos = mounted "/srv/photos" {}; # Immich
           cloud = mounted "/srv/cloud" {}; # Nextcloud
         };

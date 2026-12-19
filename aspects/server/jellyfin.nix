@@ -13,5 +13,8 @@
 
     # group-writable media folder
     systemd.tmpfiles.rules = ["d /srv/media/video 2775 root media -"];
+
+    # https://watch.<domain>
+    xenixia.services.watch.port = 8096;
   };
 }

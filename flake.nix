@@ -98,6 +98,17 @@
         ./aspects/server/jellyfin.nix
         ./aspects/server/backup-source.nix
         ./aspects/server/restic.nix
+        ./aspects/server/web.nix
+        ./aspects/server/adguard.nix
+        ./aspects/server/kanidm.nix
+        ./aspects/server/monitoring.nix
+        ./aspects/server/library.nix
+        ./aspects/server/arr.nix
+        ./aspects/server/immich.nix
+        ./aspects/server/apps.nix
+        ./aspects/server/nextcloud.nix
+        ./aspects/server/norish.nix
+        ./aspects/server/databases.nix
 
         ./hosts/nixBook.nix
         ./hosts/nixVM.nix

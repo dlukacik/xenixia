@@ -2,7 +2,12 @@
   inputs,
   self,
   ...
-}: {
+}: let
+  # fill in before first boot
+  domain = "FILL-IN.example";
+  lanAddress = "192.168.1.FILL-IN"; # reserve it in the router's DHCP settings
+  acmeEmail = "FILL-IN@example.com";
+in {
   flake.nixosConfigurations.incusSager = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
     modules = with self.modules.nixos; [
@@ -14,10 +19,26 @@
       server
       zfs
       incus
-      jellyfin
       backupSource
       restic
+      web
+      adguard
+      kanidm
+      monitoring
+      jellyfin
+      library
+      arr
+      immich
+      apps
+      nextcloud
+      norish
+      databases
       ({pkgs, ...}: {
+        xenixia = {
+          inherit domain lanAddress acmeEmail;
+          exposure = "netbird"; # see the notes at the end of aspects/server/web.nix
+        };
+
         networking.hostName = "incusSager";
         networking.hostId = "8425e349";
 
@@ -40,6 +61,7 @@
           paths = ["/var/lib" "/srv/photos" "/srv/cloud" "/srv/media/music"];
           exclude = [
             "/var/lib/incus" # containers get their own backup later
+            "/var/lib/postgresql" # live database files and then the dumps in /var/lib/postgresql-backup are backed up
             "/var/lib/jellyfin/transcodes" # temporary files
           ];
         };
