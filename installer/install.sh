@@ -72,7 +72,7 @@ fi
 # make sure it's the right key... its public key has to be in .sops.yaml
 if ! public=$(age-keygen -y <<< "$key" 2> /dev/null) || ! grep -qF "$public" .sops.yaml; then
   echo "that key doesn't match any key in .sops.yaml, stopping before install"
-  echo "the disks are formatted but nothing is installed, just run the installer again"
+  echo "the disks are formatted but nothing is installed, just run the installer again :)"
   exit 1
 fi
 
