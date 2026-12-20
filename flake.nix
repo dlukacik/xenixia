@@ -66,6 +66,8 @@
       imports = [
         inputs.flake-parts.flakeModules.modules
 
+        ./installer
+
         ./aspects/core.nix
         ./aspects/terminal.nix
         ./aspects/audio.nix
