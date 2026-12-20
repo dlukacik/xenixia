@@ -41,6 +41,21 @@ disko --mode destroy,format,mount --yes-wipe-all-disks --flake ".#$host"
 
 echo "disks are ready and mounted at /mnt"
 
+# temporary swap while installing
+if [[ "$(findmnt -no FSTYPE /mnt)" == "zfs" ]]; then
+  # swap files don't work on ZFS so use compressed RAM instead
+  modprobe zram
+  swapdev=$(zramctl --find --size 4G)
+  mkswap "$swapdev" > /dev/null
+else
+  swapdev=/mnt/swapfile
+  fallocate -l 8G "$swapdev"
+  chmod 600 "$swapdev"
+  mkswap "$swapdev" > /dev/null
+fi
+swapon "$swapdev"
+echo "temporary swap is on ($swapdev)"
+
 # hardware file, only for hosts that have one in hosts/hardware/
 hw="hosts/hardware/$host.nix"
 if [[ -f "$hw" ]]; then
@@ -85,6 +100,13 @@ echo "age key is in place"
 
 # install
 nixos-install --flake ".#$host" --no-root-passwd
+
+swapoff "$swapdev"
+if [[ "$swapdev" == /mnt/swapfile ]]; then
+  rm "$swapdev"
+else
+  zramctl --reset "$swapdev"
+fi
 
 # keep this copy of the repo because it has the new hardware file in it
 cp -a "$work" /mnt/etc/xenixia
