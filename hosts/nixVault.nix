@@ -20,6 +20,7 @@ in {
       ({config, ...}: {
         networking.hostName = "nixVault";
         networking.hostId = "3b7e91c4";
+        sops.defaultSopsFile = ../secrets/nixVault.yaml;
         disko.devices.disk.ssd.device = ssd;
 
         boot.kernelParams = ["zfs.zfs_arc_max=1073741824"]; # 1 GiB cache

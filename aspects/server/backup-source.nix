@@ -14,7 +14,7 @@
       useDefaultShell = true;
       openssh.authorizedKeys.keys = [
         # public half of nixVault's syncoid key
-        "ssh-ed25519 PASTE-NIXVAULT-SYNCOID-PUBLIC-KEY syncoid@nixVault"
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII8KtRplFU8ErBA/GYvZjWUs5qvYWWLspgvvdIkvjbQP syncoid@nixVault"
       ];
     };
 
