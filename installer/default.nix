@@ -10,7 +10,9 @@
       runtimeInputs = [
         pkgs.git
         pkgs.jq
+        pkgs.age
         pkgs.bitwarden-cli
+        pkgs.nixos-install-tools
         inputs'.disko.packages.disko
       ];
       text = builtins.readFile ./install.sh;
