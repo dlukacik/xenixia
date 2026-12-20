@@ -1,19 +1,23 @@
 {inputs, ...}: {
-  flake.modules.nixos.secrets = {config, ...}: {
+  flake.modules.nixos.secrets = {config, lib, ...}: {
     imports = [inputs.sops-nix.nixosModules.sops];
 
     sops = {
-      defaultSopsFile = ../secrets/secrets.yaml;
+      defaultSopsFile = lib.mkDefault ../secrets/secrets.yaml;
       age.keyFile = "/var/lib/sops-nix/key.txt";
 
       secrets = {
-        "test/hello" = {};
+        "test/hello".sopsFile = ../secrets/secrets.yaml;
         git_ssh_key = {
+          sopsFile = ../secrets/secrets.yaml;
           owner = "dmluk";
           group = "users";
           mode = "0400";
         };
-        dmluk_password.neededForUsers = true;
+        dmluk_password = {
+          sopsFile = ../secrets/secrets.yaml;
+          neededForUsers = true;
+        };
       };
     };
 

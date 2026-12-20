@@ -41,6 +41,7 @@ in {
 
         networking.hostName = "incusSager";
         networking.hostId = "8425e349";
+        sops.defaultSopsFile = ../secrets/incusSager.yaml;
 
         disko.devices.disk.ssd.device = "/dev/disk/by-id/CHANGE-ME"; # for future SSD
         disko.devices.disk.hdd.device = "/dev/disk/by-id/ata-HGST_HTS721010A9E630_CHANGE-ME";
