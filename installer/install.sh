@@ -51,7 +51,7 @@ fi
 # age key, so secrets and the login password work on first boot
 case "$host" in
   incusSager | nixVault) note="Xenixia Age Key: $host" ;;
-  *) note="Xenixia Age Key" ;;
+  *) note="Xenixia SOPS Age Key" ;;
 esac
 
 key=""
@@ -59,7 +59,9 @@ echo
 echo "fetching \"$note\" from Bitwarden"
 read -rp "get it from Bitwarden? [Y/n] " use_bw
 if [[ "$use_bw" != "n" ]] && session=$(bw login --raw); then
-  key=$(bw get notes "$note" --session "$session" | grep '^AGE-SECRET-KEY-' || true)
+  key=$(bw list items --search "$note" --session "$session" \
+    | jq -r --arg n "$note" '.[] | select(.name == $n) | .notes' \
+    | grep -m1 '^AGE-SECRET-KEY-' || true)
   bw logout > /dev/null || true
 fi
 
