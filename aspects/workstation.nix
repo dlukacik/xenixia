@@ -9,6 +9,7 @@
       inputs.disko.nixosModules.disko
 
       core
+      fonts
       audio
       hardware
       networking

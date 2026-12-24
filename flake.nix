@@ -70,6 +70,7 @@
 
         ./aspects/core.nix
         ./aspects/terminal.nix
+        ./aspects/fonts.nix
         ./aspects/audio.nix
         ./aspects/hardware.nix
         ./aspects/networking.nix
