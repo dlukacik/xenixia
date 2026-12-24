@@ -27,7 +27,7 @@
     home-manager.users.dmluk.programs.ssh = {
       enable = true;
       enableDefaultConfig = false;
-      matchBlocks."github.com" = {
+      settings."github.com" = {
         identityFile = config.sops.secrets.git_ssh_key.path;
         identitiesOnly = true;
       };
