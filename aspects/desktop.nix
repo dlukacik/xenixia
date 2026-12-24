@@ -33,17 +33,17 @@
         package = null;
         settings.theme.templates = {
           enable_builtin_templates = true;
-          builtin_ids = ["kitty" "helixx" "btop" "mango" "luciole"];
+          builtin_ids = ["kitty" "helix" "btop" "mango" "luciole"];
         };
       };
 
       wayland.windowManager.mango = {
         enable = true;
+        bottomPrefixes = ["source"];
 
         settings = {
           # exec_once = "noctalia";
           layer_animations = 0; # noctalia animates its own panels
-          bottomPrefixes = ["source"];
 
           # temporary until Noctalia theming
           border_px = 2;
