@@ -20,9 +20,19 @@
     services.gvfs.enable = true;
 
     programs.mango.enable = true;
+    programs.gpu-screen-recorder.enable = true; # screen_recorder
+    services.udisks2.enable = true; # udiskie
 
     # generates ~/.config/mango/config.conf
     home-manager.users.dmluk = {
+        home.packages = with pkgs; [
+          nix-search-tv            # nix-search
+          python3                  # super-productivity, thunderbird-companion
+          sqlite pulseaudio        # handy (sqlite3, pactl)
+          wlr-randr wdisplays wl-mirror  # mango-displays
+          udiskie slurp xdg-utils
+        ];
+
       imports = [
         inputs.mango.hmModules.mango
         inputs.noctalia.homeModules.default
@@ -33,8 +43,50 @@
         package = null;
         settings.theme.templates = {
           enable_builtin_templates = true;
-          builtin_ids = ["kitty" "helix" "btop" "mango" "luciole"];
+          builtin_ids = ["kitty" "helix" "btop" "mango" "luciole" "gtk3" "gtk4" "qt" "umbriel"];
+
+          enable_community_templates = true;
+          community_ids = [
+            "yazi" "zen-browser" "thunderbird" "obsidian" "discord" "zed" "libreoffice"
+            "bat" "fzf" "starship"
+          ];
         };
+
+        settings.plugins = {
+          auto_update = "all";
+          enabled = [
+            # nix
+            "mindnbytes/nix-status"
+            "knyrps/nix-search"
+
+            # my apps
+            "noctalia/bitwarden"
+            "redxtech/super-productivity"
+            "ooodnakov/handy"
+            "davemhammer/obsidian"
+            "mdj2812/thunderbird-companion"
+
+            # desktop
+            "kenn/keybind-cheatsheet"
+            "ezequiel/mango_layouts"
+            "prponkshe/mango-displays"
+            "noctalia/umbriel-companion"
+            "noctalia/umbriel-shaders"
+            "aristides/udiskie"
+            "liamwh/emoji-picker"
+            "nightwatch75/file-search"
+
+            # extras
+            "noctalia/timer"
+            "noctalia/screen_recorder"
+            "noctalia/lyrics"
+            "noctalia/kaomoji"
+            "dotnetrob/cat"
+          ];
+        };
+
+        settings.plugin_settings."mindnbytes/nix-status".flake_dir = "/home/dmluk/xenixia";
+
       };
 
       wayland.windowManager.mango = {

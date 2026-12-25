@@ -1,0 +1,62 @@
+# xēnixia Plymouth theme: the λ hearth.
+# Plays frame-0.png ... frame-47.png in a loop, centred on a black screen.
+
+FRAMES = 48;     # must match FRAMES in hearth.py
+TICKS  = 2;      # Plymouth redraws ~50 times a second; 2 ticks per frame = ~25 fps
+
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+# The art is drawn for a 1080-pixel-tall screen: scale it to this one.
+scale = Window.GetHeight() / 1080;
+for (i = 0; i < FRAMES; i++) {
+  raw = Image("frame-" + i + ".png");
+  frame[i] = raw.Scale(raw.GetWidth() * scale, raw.GetHeight() * scale);
+}
+
+fire = Sprite(frame[0]);
+fire.SetX(Window.GetX() + Window.GetWidth()  / 2 - frame[0].GetWidth()  / 2);
+fire.SetY(Window.GetY() + Window.GetHeight() / 2 - frame[0].GetHeight() / 2);
+
+tick = 0;
+fun refresh() {
+  tick++;
+  fire.SetImage(frame[Math.Int(tick / TICKS) % FRAMES]);
+}
+Plymouth.SetRefreshFunction(refresh);
+
+# ---- password prompt (only used if a disk is ever encrypted) -------------
+text_y = fire.GetY() + frame[0].GetHeight() + 24 * scale;
+
+fun show_line(sprite, text, r, g, b, y) {
+  img = Image.Text(text, r, g, b);
+  sprite.SetImage(img);
+  sprite.SetX(Window.GetX() + Window.GetWidth() / 2 - img.GetWidth() / 2);
+  sprite.SetY(y);
+  sprite.SetOpacity(1);
+}
+
+prompt_sprite = Sprite();
+bullet_sprite = Sprite();
+
+fun display_password(prompt, bullets) {
+  dots = "";
+  for (i = 0; i < bullets; i++) dots += "λ";
+  show_line(prompt_sprite, prompt, 0.81, 0.80, 0.76, text_y);
+  show_line(bullet_sprite, dots + " ", 0.85, 0.44, 0.17, text_y + 28 * scale);
+}
+
+fun display_normal() {
+  prompt_sprite.SetOpacity(0);
+  bullet_sprite.SetOpacity(0);
+}
+
+Plymouth.SetDisplayPasswordFunction(display_password);
+Plymouth.SetDisplayNormalFunction(display_normal);
+
+# ---- boot messages (fsck and similar), shown quietly under the fire -------
+message_sprite = Sprite();
+fun message(text) {
+  show_line(message_sprite, text, 0.53, 0.52, 0.50, text_y + 64 * scale);
+}
+Plymouth.SetMessageFunction(message);

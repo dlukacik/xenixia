@@ -20,6 +20,10 @@
   in {
     programs.starship.enable = true;
 
+    programs.zsh.initContent = ''
+      [[ -f ~/.config/fzf/themes/noctalia.sh ]] && source ~/.config/fzf/themes/noctalia.sh
+    '';
+
     home.sessionVariables.STARSHIP_CONFIG = lib.mkForce starshipPath;
     systemd.user.sessionVariables.STARSHIP_CONFIG = starshipPath;
 

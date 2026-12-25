@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=xēnixia
+Description=The λ hearth: a fire of lambdas above the xēnixia wordmark
+ModuleName=script
+
+[script]
+ImageDir=@themeDir@
+ScriptFile=@themeDir@/xenixia.script
